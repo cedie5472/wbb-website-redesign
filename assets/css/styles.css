@@ -15,8 +15,23 @@
   --white:#fff;
   --line:rgba(26,24,23,.12);
 
-  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
-  --sans:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;
+  /* Brand typography. Three faces, three jobs:
+       --serif  headings and display  (Times New Roman)
+       --sans   body copy             (Source Sans 3)
+       --ui     interface chrome      (Helvetica)
+
+     Times New Roman is a system font on effectively every Windows and Mac,
+     so it costs nothing to load there. Tinos is its metric-identical free
+     clone and only downloads for visitors without it -- mostly Linux and
+     Android -- which keeps those machines from falling back to a default
+     serif that sets to a different width.
+
+     Helvetica is not installed on Windows and cannot be licensed as a
+     webfont, so Arial carries it there. The two were drawn to the same
+     metrics, so the line breaks do not move. */
+  --serif:"Times New Roman",Times,"Tinos",serif;
+  --sans:"Source Sans 3","Source Sans Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ui:Helvetica,"Helvetica Neue",Arial,sans-serif;
 
   --shell:1160px;
   --gut:clamp(20px,5vw,48px);
@@ -99,6 +114,31 @@ input{font:inherit}
 .btn--dark{background:var(--ink);color:#fff}
 .btn--dark:hover{background:#000}
 .btn--sm{padding:.62em 1.15em;font-size:.83rem}
+
+/* ---------- interface chrome ----------
+   Helvetica's job per the brand spec: the parts of the page that are controls
+   and signposting rather than prose -- navigation, buttons, the uppercase
+   micro-labels, footer links, and the captions under figures. Headings stay
+   Times New Roman and running copy stays Source Sans 3, so the three faces
+   each do one thing and never compete for the same text. */
+.nav a,
+.btn,
+.eyebrow,
+.footer-col h3,
+.footer-col a,
+.footer-bottom,
+.card__tag,
+.role__label,
+.cs-inline span,
+.cs-inline--bar span,
+.case-feature__figures span,
+.hero__stats span,
+.strength__kicker,
+.cs-client,
+.cs-note,
+.meetup__tag{
+  font-family:var(--ui);
+}
 
 /* ============================================================
    HEADER
@@ -1111,7 +1151,7 @@ html.vmodal-open,html.vmodal-open body{overflow:hidden}
 
 /* a heading promoted into the orange itself — used once, where the line is
    the section's whole thesis. The radius is the pill's, squared off enough
-   to hold three lines of Playfair without looking like a button. */
+   to hold three lines of Times New Roman without looking like a button. */
 .cs-slab{
   background:var(--orange-deep);color:#fff;
   border-radius:var(--r-lg);
